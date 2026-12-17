@@ -296,11 +296,11 @@ body.running .roam,body.welcoming .roam{display:none}
 .goal.dash{background:transparent;border:1.5px dashed rgba(255,255,255,.3)}
 </style>
 <section id="v-today" data-view="today">
-  <header class="top"><button class="vayuT" data-vwhy="vayuWhyT" aria-expanded="false" aria-controls="vayuWhyT"><h1>Vayu</h1><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><button class="avatar" id="meBtn" aria-label="Your profile"></button></header>
-  <p class="hello1" id="todayDate"></p>
+  <header class="top"><button class="vayuT" data-vwhy="vayuWhyT" aria-expanded="false" aria-controls="vayuWhyT"><h1>Vayu</h1><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="hdr-r"><div class="hdr-t"><span id="hdrName"></span><small id="todayDate"></small></div><button class="avatar" id="meBtn" aria-label="Your profile"></button></div></header>
   <div class="vwhy" id="vayuWhyT" hidden></div>
-  <div class="feel"><p class="mute">Right now I feel…</p><div class="chips" id="feels"></div></div>
   <div class="recs" id="recs"></div>
+  <div class="feel"><p class="mute">Right now I feel…</p><div class="chips" id="feels"></div></div>
+  <div class="recs" id="feelRecs"></div>
   <div class="sec"><h3>Browse by goal</h3><div class="goals" id="goals"></div></div>
   <div class="scape cardx" data-scape></div>
   </section>
@@ -799,6 +799,26 @@ body[data-theme=sakura] .sky{background:#140a14}body[data-theme=forest] .sky{bac
 .goal.land-g .lt{text-shadow:none}
 .goal.land-g .lt i,.goal.land-g .lt small{opacity:.8}
 .feel{margin-top:14px}
+</style>
+<style>
+/* coloured borders on the clear-line banners */
+.goal.land-g{border:1.5px solid color-mix(in srgb,var(--g) 85%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 14px color-mix(in srgb,var(--g) 22%,transparent)!important}
+/* bigger page titles */
+.top h1{font-size:34px!important;font-weight:400!important;font-family:var(--fh);line-height:1.05;letter-spacing:.005em}
+.youhero h1{font-size:34px}
+#todayDate{margin-top:4px}
+.feel{margin-top:22px}
+.recs{margin-top:16px}
+</style>
+<style>
+/* header: name + date at top right */
+.hdr-r{display:flex;align-items:center;gap:10px;min-width:0}
+.hdr-t{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.25;min-width:0}
+#hdrName{font-size:15px;color:#e9ebf8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+#hdrName b{color:#fff;font-weight:700}
+#todayDate{margin:0!important;font-size:13.5px;color:var(--mute);white-space:nowrap}
+#feelRecs:empty{display:none}
+#feelRecs{margin-top:12px}
 </style>
 <nav class="tabs" aria-label="Main"><div>
   <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
@@ -1369,10 +1389,11 @@ function catHello(){
 
 let ac=null,live=[];
 /* ---------- sound ---------- */
-let master,rev,noiseBuf,unlockEl;
+let master,rev,noiseBuf,unlockEl,wantRec=false;
+function setAudioSession(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
 function silentWav(){const sr=8000,n=4000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 function audio(){
-  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  setAudioSession(wantRec?'play-and-record':'playback');
   try{if(!unlockEl){unlockEl=new Audio(silentWav());unlockEl.loop=true;unlockEl.setAttribute('playsinline','')}if(S.snd!=='off'&&S.snd!=='voice')unlockEl.play().catch(()=>{})}catch(e){}
   if(!ac){try{
     ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -1586,7 +1607,7 @@ function openGoal(k,id){if(view!=='breathe')backTo=view;S.cat=k;if(id)S.cur=id;s
 
 /* ---------- today ---------- */
 $('feels').innerHTML=FEELS.map(([k,l])=>`<button data-f="${k}">${esc(l)}</button>`).join('');
-$('feels').onclick=e=>{const b=e.target.closest('button');if(!b)return;feel=feel===b.dataset.f?null:b.dataset.f;renderToday()};
+$('feels').onclick=e=>{const b=e.target.closest('button');if(!b)return;feel=feel===b.dataset.f?null:b.dataset.f;renderToday();if(feel)try{const r=$('feelRecs').getBoundingClientRect();if(r.bottom>innerHeight-90)scrollTo({top:scrollY+Math.min(r.top-120,r.bottom-innerHeight+100),behavior:reduceMotion()?'auto':'smooth'})}catch(e){}};
 function recCard(r,lbl,big){return `<button class="rec${big?' big':''}" data-go="${r.x.id}" style="--g:${r.x.c}"><span class="dot"></span><div><b>${esc(r.x.n)}</b><small>${lbl?esc(lbl)+' · ':''}${esc(r.why)}</small></div></button>`}
 /* recommendations shaped by the account's goals and experience */
 const LVL=()=>(S.profile&&S.profile.level)||'some';
@@ -1600,28 +1621,31 @@ function goalPicks(have){const g=(S.profile&&S.profile.goals)||[];if(!g.length)r
   return out}
 function renderToday(){renderScape();
   const now=new Date(),h=now.getHours(),night=h>=21||h<5;
-  {const n=NM(),dt=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});$('todayDate').innerHTML=n?`${greetWord()}, <b>${esc(n)}</b> · ${dt}`:dt;$('meBtn').textContent=n?n[0].toUpperCase():''}
+  {const n=NM(),dt=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});$('hdrName').innerHTML=n?`${greetWord()}, <b>${esc(n)}</b>`:greetWord();$('todayDate').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});$('meBtn').textContent=n?n[0].toUpperCase():''}
   {const fl=feel&&FEELS.find(f=>f[0]===feel);const [w,t]=feel?[fl[2]==='e'?'kimchi':'miso',pick(['Good choice. Here\'s what we\'d try.','On it! These should help.','Okay! Let\'s sort that out together.'])]:catHello();}
 
   [...$('feels').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===feel));
   let html='';
   html+=pickCard();
   const gp=goalPicks(html);html+=gp.map(r=>recCard(r,r.lbl,false)).join('');
+  {const s=slot(h);const rs=recommend(s.ids,s.m,night).filter(r=>!html.includes(`data-go="${r.x.id}"`)).slice(0,gp.length?2:3);html+=rs.map((r,i)=>recCard(r,i===0?`Fits the moment · ${s.t}`:'',i===0)).join('')}
+  let fh='';
   if(feel){const f=FEELS.find(q=>q[0]===feel);let ids=f[3],m=f[2],note='';
     if(night&&feel==='tired'){ids=FEELS.find(q=>q[0]==='sleep')[3];m='s';note='It\'s late, so winding down will serve you better than a boost.'}
-    html+=`<p class="mute small" style="margin:6px 0 0">${note?esc(note)+' ':''}Best for feeling ${esc(f[1].toLowerCase())}${S.log.length?', ranked by what works for you':''}:</p>`;
-    html+=recommend(ids,m,night).map((r,i)=>recCard(r,i===0?'Top pick':'',i===0&&!html.includes('data-prog'))).join('');
-  }else{const s=slot(h);const rs=recommend(s.ids,s.m,night).filter(r=>!html.includes(`data-go="${r.x.id}"`)).slice(0,gp.length?2:3);html+=rs.map((r,i)=>recCard(r,i===0?`Fits the moment · ${s.t}`:'',i===0&&!html.includes('data-prog'))).join('')}
+    fh+=`<p class="mute small" style="margin:0">${note?esc(note)+' ':''}Best for feeling ${esc(f[1].toLowerCase())}${S.log.length?', ranked by what works for you':''}:</p>`;
+    fh+=recommend(ids,m,night).map((r,i)=>recCard(r,i===0?'Top pick':'',i===0)).join('');}
+  $('feelRecs').innerHTML=fh;
   if(S.started&&byId[S.cur]&&!html.includes(`data-go="${S.cur}"`))html+=recCard({x:cur(),why:'Pick up where you left off'},'Continue',false);
   $('recs').innerHTML=html;
   const hasMine=P.some(x=>x.custom);
   $('goals').innerHTML=CATS.filter(c=>c[0]!=='all'&&(c[0]!=='mine'||hasMine)).sort((a,b)=>{const g=(S.profile&&S.profile.goals)||[];const ia=g.indexOf(a[0]),ib=g.indexOf(b[0]);return (ia<0?99:ia)-(ib<0?99:ib)}).map(([k,l,d,g])=>{const n=P.filter(x=>k==='all'||x.k.includes(k)).length;
     return k==='all'?`<button class="goal wide" data-c="all"><b>${l}</b><small>${n} patterns</small></button>`
     :`<button class="goal land-g" data-c="${k}" style="--g:${g};background:${landSky(k,g)}">${landScene(k,g)}<span class="lt"><i>${n} exercises</i><b>${esc(l)}</b><small>${esc(d)}</small></span></button>`}).join('')
-    +`<button class="goal wide dash" data-new="1"><b>+ Create a pattern</b><small>Design your own rhythm, with safety checks built in</small></button>`;
+    ;
 
 }
 $('recs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.prog!=null){startProgDay(+b.dataset.prog);return}const x=byId[b.dataset.go];if(x){pend=null;openGoal(x.k.find(k=>k!=='routine')||'all',x.id)}};
+$('feelRecs').onclick=$('recs').onclick;
 $('goals').addEventListener('pointerdown',e=>{const b=e.target.closest('.goal');if(b){b.classList.add('live');setTimeout(()=>b.classList.remove('live'),2500)}});
 $('goals').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.new){openBuilder();return}const k=b.dataset.c;const f=P.find(x=>k==='all'||x.k.includes(k));if(f&&!(k==='all'||cur().k.includes(k)))S.cur=f.id;openGoal(k)};
 
@@ -1751,7 +1775,8 @@ const micWhyNot=()=>window.isSecureContext===false?'The microphone needs the pag
 const Mic={on:false,samples:[],cal:[],floor:-60,active:false,level:0,q:0,calibrating:false,
   async start(){
     if(!micSupported())throw new Error(micWhyNot());
-    this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
+    wantRec=true;setAudioSession('play-and-record');
+    try{this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}catch(e){wantRec=false;setAudioSession('playback');throw e}
     audio();if(!ac)throw new Error('Audio is unavailable in this browser.');
     this.src=ac.createMediaStreamSource(this.stream);
     const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=150;
@@ -1774,7 +1799,7 @@ const Mic={on:false,samples:[],cal:[],floor:-60,active:false,level:0,q:0,calibra
     if(run&&!run.paused&&!run.waiting&&!this.calibrating&&this.samples.length<80000)this.samples.push({t:Math.round(run.el*100)/100,db:Math.round(db*10)/10,a:this.active?1:0});
   },
   endCalibration(){this.calibrating=false;if(this.cal.length>10){const s=[...this.cal].sort((a,b)=>a-b);this.floor=s[Math.floor(s.length*.5)]}},
-  stop(){clearInterval(this.timer);this.on=false;this.calibrating=false;try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{this.src&&this.src.disconnect()}catch(e){}this.an=null;$('micLive').hidden=true}
+  stop(){wantRec=false;setTimeout(()=>{if(!wantRec)setAudioSession('playback')},300);clearInterval(this.timer);this.on=false;this.calibrating=false;try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{this.src&&this.src.disconnect()}catch(e){}this.an=null;$('micLive').hidden=true}
 };
 
 /* ================= audio report analysis ================= */
