@@ -299,7 +299,6 @@ body.running .roam,body.welcoming .roam{display:none}
   <header class="top"><button class="vayuT" data-vwhy="vayuWhyT" aria-expanded="false" aria-controls="vayuWhyT"><h1>Vayu</h1><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><button class="avatar" id="meBtn" aria-label="Your profile"></button></header>
   <p class="hello1" id="todayDate"></p>
   <div class="vwhy" id="vayuWhyT" hidden></div>
-  <div class="hello"><h2 id="todayQ" class="mini">What are you looking for today?</h2></div>
   <div class="feel"><p class="mute">Right now I feel…</p><div class="chips" id="feels"></div></div>
   <div class="recs" id="recs"></div>
   <div class="sec"><h3>Browse by goal</h3><div class="goals" id="goals"></div></div>
@@ -566,7 +565,10 @@ details p{margin:0 0 12px;color:var(--mute);font-size:15px}
 .sw:checked{background:#5fe3a1}.sw:checked::after{transform:translateX(20px)}
 </style>
 <section id="v-insights" data-view="insights" hidden>
-  <header class="top"><h1>Insights</h1><span class="mute small" id="insName"></span></header>
+  <header class="top youtop"><button class="back" id="youBack">‹ Home</button><button class="pill" id="youEdit">Edit profile</button></header>
+  <div class="youhero" id="youHero"></div>
+  <div class="streak" id="streakCard"></div>
+  <h3 class="youh">This week</h3>
   <div class="stats" id="stats"></div>
   <div class="week" id="week"></div>
   <div class="sec"><h3>What works for you</h3><div id="works"></div></div>
@@ -700,8 +702,6 @@ body[data-theme=sakura] .sky{background:#140a14}body[data-theme=forest] .sky{bac
 </style>
 <style>
 /* ---- 5-tab nav ---- */
-.tabs div{grid-template-columns:repeat(5,minmax(0,1fr))!important}
-.tabs button{font-size:12px!important;letter-spacing:-.01em}
 /* ---- home header: profile + greeting ---- */
 .avatar{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:linear-gradient(140deg,#ff9e5e,#d6336c);color:#fff;font:700 16px var(--fb);display:grid;place-items:center;flex:none}
 .avatar:empty::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #fff}
@@ -768,11 +768,42 @@ body[data-theme=sakura] .sky{background:#140a14}body[data-theme=forest] .sky{bac
 .prof{display:flex;flex-direction:column;gap:12px}.prof .oblab{margin:4px 0 -4px}.prof .obchips{justify-content:flex-start}
 @media (prefers-reduced-motion:reduce){.ob,.torb,.torb b,.tbowl i{animation:none!important}}
 </style>
+<style>
+/* ---- You page ---- */
+.youtop{align-items:center}
+.youhero{display:flex;align-items:center;gap:14px;margin-top:6px}
+.youhero .avbig{width:64px;height:64px;font-size:28px}
+.youhero h1{margin:0;font-family:var(--fh);font-weight:400;font-size:34px;line-height:1.05}
+.youhero small{display:block;color:var(--mute);font-size:14.5px;margin-top:3px}
+.youtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.youtags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--g,#7a5cff) 35%,transparent);border:1px solid color-mix(in srgb,var(--g,#7a5cff) 60%,transparent)}
+.streak{margin-top:16px;display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.streak .big{grid-row:span 2;border-radius:22px;padding:16px;background:linear-gradient(150deg,#ff9e5e,#d6336c);display:flex;flex-direction:column;justify-content:space-between;min-height:150px;box-shadow:0 10px 30px rgba(214,51,108,.3)}
+.streak .big b{font-family:var(--fh);font-weight:400;font-size:68px;line-height:1}
+.streak .big span{display:block;font:600 15px var(--fb);margin-top:2px}
+.streak .big small{font:500 13.5px/1.35 var(--fb);opacity:.95}
+.streak .big svg{width:30px;height:30px}
+.streak .sm{border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.streak .sm b{display:block;font-size:24px;line-height:1.1}.streak .sm span{font-size:13.5px;color:var(--mute)}
+.streak .row3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scorebar{height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:8px}.scorebar i{display:block;height:100%;background:linear-gradient(90deg,#8ad66c,#ffd34d)}
+.youh{font-size:18px;margin:22px 0 8px}
+#stats{display:none}
+</style>
+<style>
+/* ---- clear-line goal banners: monochrome, translucent ---- */
+.goal.land-g{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.goal.land-g .land{inset:-3px!important;width:calc(100% + 6px)!important;height:calc(100% + 6px)!important}
+.goal.land-g .land *{fill:none!important;stroke:rgba(255,255,255,.46)!important;stroke-width:1.5px!important;stroke-dasharray:none!important;opacity:1!important;vector-effect:non-scaling-stroke}
+.goal.land-g .land circle[r="1.5"],.goal.land-g .land circle[r="4"]{fill:rgba(255,255,255,.5)!important;stroke:none!important}
+.goal.land-g .lt{text-shadow:none}
+.goal.land-g .lt i,.goal.land-g .lt small{opacity:.8}
+.feel{margin-top:14px}
+</style>
 <nav class="tabs" aria-label="Main"><div>
   <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
   <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>Vayu</button>
   <button data-tab="programmes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>Programmes</button>
-  <button data-tab="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>Insights</button>
   <button data-tab="cats"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>Cats</button>
 </div></nav>
 
@@ -1221,7 +1252,7 @@ function recommend(ids,m,night){
   let list=ids.slice();
   if(byId['my-resonance']&&m==='s'&&!list.includes('my-resonance'))list.splice(1,0,'my-resonance');
   return list.filter(id=>byId[id]).map((id,i)=>{const x=byId[id],e=effect(id,m);let sc=(list.length-i)+(e?(m==='s'?-e.avg:e.avg)*1.3:0);
-    if(night&&(x.k.includes('energy')||x.k.includes('high')))sc-=50;if(night&&x.w)sc-=20;
+    if(night&&(x.k.includes('energy')||x.k.includes('high')))sc-=50;if(night&&x.w)sc-=20;if(typeof levelFit==='function')sc+=Math.max(-30,levelFit(x)*.6);
     return {x,sc,why:effText(e,m)||`${x.u} · ${lenText(x)}`}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
 }
 const evLabel=x=>x.ev<0?'Your pattern':EV[x.ev];
@@ -1544,7 +1575,7 @@ function show(v,push=true){
   if(v==='breathe')build();
   if(v==='library'){setAccent('#2f7dff');renderLibrary()}
   if(v==='cats'){setAccent('#7a5cff');renderCats()}
-  if(v==='insights'){setAccent('#5a6bff');renderInsights();const p=S.profile;$('insName').textContent=p&&p.name?`${p.name} · since ${new Date(p.since||Date.now()).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}
+  if(v==='insights'){setAccent('#5a6bff');renderInsights()}
   if(v==='programmes'){setAccent('#4a5cff');renderProgs()}
   if(push&&location.hash!=='#'+v){try{history.pushState(null,'','#'+v)}catch(e){}}
   scrollTo(0,0);
@@ -1557,6 +1588,16 @@ function openGoal(k,id){if(view!=='breathe')backTo=view;S.cat=k;if(id)S.cur=id;s
 $('feels').innerHTML=FEELS.map(([k,l])=>`<button data-f="${k}">${esc(l)}</button>`).join('');
 $('feels').onclick=e=>{const b=e.target.closest('button');if(!b)return;feel=feel===b.dataset.f?null:b.dataset.f;renderToday()};
 function recCard(r,lbl,big){return `<button class="rec${big?' big':''}" data-go="${r.x.id}" style="--g:${r.x.c}"><span class="dot"></span><div><b>${esc(r.x.n)}</b><small>${lbl?esc(lbl)+' · ':''}${esc(r.why)}</small></div></button>`}
+/* recommendations shaped by the account's goals and experience */
+const LVL=()=>(S.profile&&S.profile.level)||'some';
+function levelFit(x){const l=LVL(),m=x.loop?S.dur:mins(x);if(l==='new')return (x.w?-100:0)+(x.r?-2:0)+(m<=4?1.5:0)+(x.ev>=2?1:0);if(l==='lots')return (x.w||x.r?1.5:0)+(m>=5?.5:0);return (x.w?-2:0)+(x.ev>=2?.5:0)}
+function goalPicks(have){const g=(S.profile&&S.profile.goals)||[];if(!g.length)return [];const hr=new Date().getHours(),night=hr>=21||hr<5;
+  const day=Math.floor(Date.now()/864e5),order=g.length>2?[g[day%g.length],g[(day+1)%g.length]]:g.slice(0,2),out=[];
+  order.forEach(k=>{if(night&&(k==='energy'||k==='high'))return;const m=['energy','high','capacity','focus'].includes(k)?'e':'s';
+    const recent=new Set(S.log.slice(-3).map(l=>l.id));
+    const c=P.filter(x=>x.k.includes(k)&&!x.custom&&!have.includes(`data-go="${x.id}"`)&&!out.some(o=>o.x.id===x.id)).map(x=>{const e=effect(x.id,m);return {x,sc:levelFit(x)+(x.ev||0)*.8+(e?(m==='s'?-e.avg:e.avg)*1.5:0)-(recent.has(x.id)?1.5:0)+((day*7+x.id.length)%5)*.15,e,m}}).sort((a,b)=>b.sc-a.sc)[0];
+    if(c){const gl={calm:'calm',sleep:'sleep',focus:'focus',energy:'energy',high:'natural high',health:'pain & health',capacity:'lung capacity'}[k]||k;out.push({x:c.x,lbl:`For your ${gl} goal`,why:effText(c.e,c.m)||(LVL()==='new'?`Beginner-friendly · ${lenText(c.x)}`:`${c.x.u} · ${lenText(c.x)}`)})}});
+  return out}
 function renderToday(){renderScape();
   const now=new Date(),h=now.getHours(),night=h>=21||h<5;
   {const n=NM(),dt=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});$('todayDate').innerHTML=n?`${greetWord()}, <b>${esc(n)}</b> · ${dt}`:dt;$('meBtn').textContent=n?n[0].toUpperCase():''}
@@ -1564,14 +1605,13 @@ function renderToday(){renderScape();
 
   [...$('feels').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===feel));
   let html='';
-  if(S.prog){const p=PROGS.find(q=>q.id===S.prog.id);if(p){const nx=p.plan.findIndex((_,i)=>!S.prog.done[i]);const doneToday=Object.values(S.prog.done).includes(dayKey());
-    if(nx>=0&&!doneToday){const it=planItem(p,nx);html+=`<button class="rec big" data-prog="${nx}" style="--g:${p.c}"><span class="dot"></span><div><b>${esc(it.x.n)}</b><small>${esc(p.n)} · day ${nx+1} of ${p.days} · ${it.dur?it.dur+' min':it.rnd?it.rnd+' rounds':'~'+mins(it.x)+' min'}</small></div></button>`}}}
   html+=pickCard();
+  const gp=goalPicks(html);html+=gp.map(r=>recCard(r,r.lbl,false)).join('');
   if(feel){const f=FEELS.find(q=>q[0]===feel);let ids=f[3],m=f[2],note='';
     if(night&&feel==='tired'){ids=FEELS.find(q=>q[0]==='sleep')[3];m='s';note='It\'s late, so winding down will serve you better than a boost.'}
     html+=`<p class="mute small" style="margin:6px 0 0">${note?esc(note)+' ':''}Best for feeling ${esc(f[1].toLowerCase())}${S.log.length?', ranked by what works for you':''}:</p>`;
     html+=recommend(ids,m,night).map((r,i)=>recCard(r,i===0?'Top pick':'',i===0&&!html.includes('data-prog'))).join('');
-  }else{const s=slot(h);const rs=recommend(s.ids,s.m,night);html+=rs.map((r,i)=>recCard(r,i===0?`Fits the moment · ${s.t}`:'',i===0&&!html.includes('data-prog'))).join('')}
+  }else{const s=slot(h);const rs=recommend(s.ids,s.m,night).filter(r=>!html.includes(`data-go="${r.x.id}"`)).slice(0,gp.length?2:3);html+=rs.map((r,i)=>recCard(r,i===0?`Fits the moment · ${s.t}`:'',i===0&&!html.includes('data-prog'))).join('')}
   if(S.started&&byId[S.cur]&&!html.includes(`data-go="${S.cur}"`))html+=recCard({x:cur(),why:'Pick up where you left off'},'Continue',false);
   $('recs').innerHTML=html;
   const hasMine=P.some(x=>x.custom);
@@ -2037,7 +2077,7 @@ function startTutorial(done){const d=obLayer('tut');let i=0;const n=NM();
     ()=>`<div class="tviz"><div class="torb"><i>${faceIcon('nose','in',44)}</i><b class="tin">Breathe in</b><b class="tout">Breathe out</b></div></div><h2>Follow the circle</h2><p class="obsub">Tap an exercise and press Start. After a 3-2-1 countdown, the circle grows as you breathe in and shrinks as you breathe out. The symbols show nose, lips or tongue.</p>`,
     ()=>`<div class="tviz"><div class="tchips"><span>Stressed</span><span>Tired</span><span>Can't sleep</span></div><div class="tbans"><span class="goal land-g" style="background:${landSky('calm','#3a9fe6')}">${landScene('calm','#3a9fe6')}</span><span class="goal land-g" style="background:${landSky('sleep','#6d5fe0')}">${landScene('sleep','#6d5fe0')}</span></div></div><h2>Pick by how you feel</h2><p class="obsub">On Home, tell us how you feel for a tailored pick, or browse by goal. The Vayu tab holds every exercise.</p>`,
     ()=>`<div class="tviz trow"><span class="tbowl"><i></i></span><span class="tarrow">›</span><span class="tbig">${FISH}</span><span class="tarrow">›</span><span class="tbig theart">${HEART}</span></div><h2>Keep us fed</h2><p class="obsub">Every breath fills our bowls. Finished sessions earn treats, and each treat you toss us earns a heart to spend on outfits, playhouses and themes.</p>`,
-    ()=>`<div class="tviz trow"><span class="tbars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i></span><span class="tlock"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h2>Grow at your pace</h2><p class="obsub">Programmes guide you day by day, and Insights shows what works for you. Microphone reports are optional, and everything stays on your phone.</p>`];
+    ()=>`<div class="tviz trow"><span class="tbars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i></span><span class="tlock"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h2>Grow at your pace</h2><p class="obsub">Programmes guide you day by day. Tap your initial on Home to see your streak and what works for you. Microphone reports are optional, and everything stays on your phone.</p>`];
   const draw=()=>{d.innerHTML=`<div class="obc">${T[i]()}<div class="obdots" aria-hidden="true">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
     <div class="tnav">${i?'<button class="oblink" data-a="back">Back</button>':'<button class="oblink" data-a="skip">Skip</button>'}<button class="obgo" data-a="next">${i===T.length-1?'Let\'s breathe':'Next'}</button></div></div>`};
   draw();
@@ -2063,7 +2103,7 @@ function openProfile(){const p=S.profile||{name:'',goals:[],level:'',since:Date.
     if(b.dataset.pa==='export'){$('exportBtn').click();return}
     if(b.dataset.pa==='import'){$('importBtn').click();return}
     if(b.dataset.pa==='tut'){commit();closeSheet();startTutorial();return}
-    if(b.dataset.pa==='done'){commit();closeSheet();if(view==='today')renderToday();if(view==='insights')renderInsights()}}}
+    if(b.dataset.pa==='done'){commit();closeSheet();renderToday();if(view==='insights')renderInsights()}}}
 /* ---------- boot sequence ---------- */
 function bootDone(next){const b=$('boot');if(!b){next&&next();return}const n=NM();$('bootMsg').textContent=n?`Welcome back, ${n}`:'Getting comfy…';b.classList.add('ready');
   const wait=Math.max(0,(n?1500:1100)-performance.now());setTimeout(()=>{b.classList.add('done');next&&next();setTimeout(()=>b.remove(),600)},wait)}
@@ -2100,6 +2140,13 @@ function renderInsights(){
   const lg=S.log,total=lg.reduce((a,l)=>a+(l.sec||0),0);
   {const st=streakDays();catSay('insSay',!lg.length?'Nothing here yet... let\'s fill it with breaths!':st>=3?`${st}-day streak! I\'m telling all the other cats.`:`${lg.length} session${lg.length>1?'s':''} and ${Math.round(total/60)} minutes of breathing. Look at you go!`,lg.length?'happy':'',60,'kimchi')}
   const days=new Set(lg.map(l=>dayKey(new Date(l.t))));let streak=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){streak++;d.setDate(d.getDate()-1)}
+  {const p=S.profile||{},bs=Math.max(bestStreak(),streak),d14=new Set();for(let i=0;i<14;i++){const dd=new Date();dd.setDate(dd.getDate()-i);if(days.has(dayKey(dd)))d14.add(i)}const score=Math.round(d14.size/14*100);
+   const lvl=(LEVELS.find(l=>l[0]===p.level)||[,''])[1];
+   $('youHero').innerHTML=`<span class="avbig">${esc((p.name||'?')[0]).toUpperCase()}</span><div><h1>${esc(p.name||'You')}</h1><small>${p.since?'Breathing since '+new Date(p.since).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''}${lvl?' · '+lvl:''}</small>${(p.goals||[]).length?`<div class="youtags">${p.goals.map(g=>`<span style="--g:${(CATS.find(c=>c[0]===g)||[])[3]}">${(GOALOPTS.find(o=>o[0]===g)||[,g])[1]}</span>`).join('')}</div>`:''}</div>`;
+   $('streakCard').innerHTML=`<div class="big"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg><div><b>${streak}</b><span>day streak</span></div><small>${streak?(streak>=bs?'Your best ever. Keep it going!':`Best: ${bs} days`):'Breathe today to start one'}</small></div>
+     <div class="sm"><b>${bs}</b><span>best streak</span></div>
+     <div class="sm"><b>${score}<small style="font-size:14px">/100</small></b><span>consistency, last 14 days</span><div class="scorebar"><i style="width:${score}%"></i></div></div>
+     <div class="row3"><div class="sm"><b>${lg.length}</b><span>sessions</span></div><div class="sm"><b>${Math.round(total/60)}</b><span>minutes</span></div><div class="sm"><b>${hearts()}</b><span>hearts</span></div></div>`}
   $('stats').innerHTML=`<div><b>${lg.length}</b><span>sessions</span></div><div><b>${Math.round(total/60)}</b><span>minutes</span></div><div><b>${streak}</b><span>day streak</span></div>`;
   const wk=[];for(let i=6;i>=0;i--){const dd=new Date();dd.setDate(dd.getDate()-i);wk.push(`<div><i class="${days.has(dayKey(dd))?'on':''}"></i>${dd.toLocaleDateString(undefined,{weekday:'narrow'})}</div>`)}$('week').innerHTML=wk.join('');
   const rank=m=>{const ids=[...new Set(lg.map(l=>l.id))];return ids.map(id=>({id,e:effect(id,m)})).filter(o=>o.e).sort((a,b)=>m==='s'?a.e.avg-b.e.avg:b.e.avg-a.e.avg).slice(0,6)};
@@ -2684,7 +2731,7 @@ function landScene(k,c){const W=239,H=136,a=ltC(c,.55),b2=mixC(c,'#0a0c22',.55),
 window.__breathe={get au(){return {ac,master,scG}},analyseAudio,timelineSVG,byId,roam:()=>roam(),play:()=>playScene(),clips:()=>Object.keys(clipBuf),get S(){return S}};
 /* ================= boot ================= */
 loadState();applyTheme();
-$('meBtn').onclick=openProfile;
+$('meBtn').onclick=()=>show('insights');$('youBack').onclick=()=>show('today');$('youEdit').onclick=openProfile;
 {const h=location.hash.slice(1);const start=VIEWS.includes(h)&&h!=='breathe'?h:'today';show(start,false);
  const after=()=>{if(!S.profile)startOnboarding();else if(!S.tut)startTutorial();else if(S.welcome&&start==='today')showWelcome()};
  bootDone(()=>{if(needInstall())showInstall(after);else after()})}
