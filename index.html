@@ -50,8 +50,40 @@ body.running .sky i{opacity:.72}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* boot loader: painted before anything else */
+.boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(70% 50% at 20% 10%,#2c3aa8,transparent 70%),radial-gradient(60% 50% at 90% 40%,#5a2f9e,transparent 70%),#0a0c18;color:#e9ebf8;font:600 16px/1.4 Inter,system-ui,-apple-system,sans-serif;transition:opacity .5s ease}
+.boot.done{opacity:0;pointer-events:none}
+.boot .bword{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:44px;letter-spacing:.01em}
+.boot .brun{position:relative;width:min(86vw,420px);height:96px;overflow:hidden}
+.boot .brun>span{position:absolute;bottom:4px;left:0;will-change:transform}
+.boot .bmouse{animation:brun 2.4s linear infinite}
+.boot .bchai{animation:brun 2.4s linear infinite;animation-delay:-.55s}
+.boot .bchai svg{animation:bhop .3s ease-in-out infinite alternate;transform-origin:50% 100%}
+.boot .bmouse svg{animation:bhop .16s ease-in-out infinite alternate}
+@keyframes brun{from{transform:translateX(-110px)}to{transform:translateX(calc(min(86vw,420px) + 20px))}}
+@keyframes bhop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+.boot .bbar{width:min(70vw,300px);height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.boot .bbar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#ff9e5e,#ffd34d);animation:bfill 1.6s cubic-bezier(.3,.6,.3,1) forwards}
+.boot.ready .bbar i{animation:none;width:100%;transition:width .3s}
+@keyframes bfill{to{width:82%}}
+.boot p{margin:0;color:#c3c7df;font-weight:500;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.boot .brun>span,.boot svg{animation:none!important}.boot .bchai{transform:translateX(40%)}.boot .bmouse{transform:translateX(70%)}}
+</style>
 </head>
 <body>
+<div class="boot" id="boot" role="status" aria-label="Loading Vayu"><div class="bword">Vayu</div><div class="brun"><span class="bmouse"><svg width="46" height="31" aria-hidden="true" viewBox="0 0 30 20"><path d="M2 14 C-1 16 1 19 5 17" fill="none" stroke="#1d1b22" stroke-width="1.6"/><path d="M5 16 Q8 4 18 6 Q27 8 27 15 Z" fill="#b8b4c8" stroke="#1d1b22" stroke-width="2.4" stroke-linejoin="round"/><circle cx="19" cy="6" r="3.5" fill="#ffb3c7" stroke="#1d1b22" stroke-width="2.4" stroke-linejoin="round"/><circle cx="23" cy="12" r="1.2" fill="#1d1b22"/></svg></span><span class="bchai"><svg width="84" height="84" viewBox="0 0 120 120" aria-hidden="true"><g class="bob">
+<g class="tail"><path d="M82 104 C98 106 104 92 97 84" fill="none" stroke="#1d1b22" stroke-width="10" stroke-linecap="round"/><path d="M82 104 C98 106 104 92 97 84" fill="none" stroke="#16141a" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M60 40 C45 40 36 49 36 61 C32 74 31 92 38 106 L82 106 C89 92 88 74 84 61 C84 49 75 40 60 40 Z" fill="#16141a" stroke="#1d1b22" stroke-width="3" stroke-linejoin="round"/>
+<path d="M38 52 L41 27 L55 41 Z" fill="#16141a" stroke="#1d1b22" stroke-width="3" stroke-linejoin="round"/><path class="ear r" d="M82 52 L79 27 L65 41 Z" fill="#ec8a32" stroke="#1d1b22" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 41.5 C76 42 83 51 84 61 C86 70 87 78 87 86 C78 76 69 70 64 55 Z" fill="#ec8a32"/>
+<path d="M54 44 l1.2 5 M60 43 v6 M66 44 l-1.2 5" stroke="#16141a" stroke-width="2.6" stroke-linecap="round"/>
+<g class="eyes"><g class="eye"><ellipse cx="50" cy="60" rx="9.5" ry="10.5" fill="#f2b13c" stroke="#1d1b22" stroke-width="2"/><ellipse cx="51" cy="61" rx="5.3" ry="7.6" fill="#0a0a0c"/><circle cx="53" cy="57" r="2.6" fill="#fff"/></g><g class="eye"><ellipse cx="70" cy="60" rx="9.5" ry="10.5" fill="#f2b13c" stroke="#1d1b22" stroke-width="2"/><ellipse cx="71" cy="61" rx="5.3" ry="7.6" fill="#0a0a0c"/><circle cx="73" cy="57" r="2.6" fill="#fff"/></g></g>
+<g class="hap" fill="none" stroke="#f2b13c" stroke-width="3" stroke-linecap="round"><path d="M42 61 Q50 53 58 61"/><path d="M62 61 Q70 53 78 61"/></g>
+<circle cx="41" cy="71" r="4" fill="#ff7fa8" opacity=".35"/><circle cx="79" cy="71" r="4" fill="#ff7fa8" opacity=".35"/>
+<path d="M58 70 L62 70 L60 72.5 Z" fill="#ff9fbf"/><path d="M60 72.5 Q58 75 56 74 M60 72.5 Q62 75 64 74" stroke="#8a7480" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M46 106 V98 M74 106 V98" stroke="#1d1b22" stroke-width="2.4" stroke-linecap="round"/>
+</g></svg></span></div><div class="bbar"><i></i></div><p id="bootMsg">Getting comfy…</p></div>
 <div class="sky" id="sky" aria-hidden="true"><div class="sky-in" id="skyIn"><i></i><i></i><i></i><i></i></div></div>
 <div class="play" id="play" aria-hidden="true"></div>
 <style>
@@ -264,7 +296,8 @@ body.running .roam,body.welcoming .roam{display:none}
 .goal.dash{background:transparent;border:1.5px dashed rgba(255,255,255,.3)}
 </style>
 <section id="v-today" data-view="today">
-  <header class="top"><button class="vayuT" data-vwhy="vayuWhyT" aria-expanded="false" aria-controls="vayuWhyT"><h1>Vayu</h1><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><span class="mute small" id="todayDate"></span></header>
+  <header class="top"><button class="vayuT" data-vwhy="vayuWhyT" aria-expanded="false" aria-controls="vayuWhyT"><h1>Vayu</h1><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><button class="avatar" id="meBtn" aria-label="Your profile"></button></header>
+  <p class="hello1" id="todayDate"></p>
   <div class="vwhy" id="vayuWhyT" hidden></div>
   <div class="hello"><h2 id="todayQ" class="mini">What are you looking for today?</h2></div>
   <div class="feel"><p class="mute">Right now I feel…</p><div class="chips" id="feels"></div></div>
@@ -533,7 +566,7 @@ details p{margin:0 0 12px;color:var(--mute);font-size:15px}
 .sw:checked{background:#5fe3a1}.sw:checked::after{transform:translateX(20px)}
 </style>
 <section id="v-insights" data-view="insights" hidden>
-  <h2 style="font-size:30px;margin:34px 0 0;padding-top:24px;border-top:1px solid var(--line)">Insights</h2>
+  <header class="top"><h1>Insights</h1><span class="mute small" id="insName"></span></header>
   <div class="stats" id="stats"></div>
   <div class="week" id="week"></div>
   <div class="sec"><h3>What works for you</h3><div id="works"></div></div>
@@ -665,10 +698,81 @@ body[data-theme=sakura] .sky{background:#140a14}body[data-theme=forest] .sky{bac
 @keyframes lscloud{to{transform:translateX(-14px)}}
 @media (prefers-reduced-motion:reduce){.goal.land-g *{animation:none!important}.goal.land-g .land{transition:none}}
 </style>
+<style>
+/* ---- 5-tab nav ---- */
+.tabs div{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.tabs button{font-size:12px!important;letter-spacing:-.01em}
+/* ---- home header: profile + greeting ---- */
+.avatar{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:linear-gradient(140deg,#ff9e5e,#d6336c);color:#fff;font:700 16px var(--fb);display:grid;place-items:center;flex:none}
+.avatar:empty::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #fff}
+.hello1{margin:2px 0 0;color:var(--mute);font-size:15px}
+#todayDate b{color:#fff;font-weight:600}
+/* ---- onboarding layers ---- */
+.ob{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 26px);background:radial-gradient(70% 50% at 20% 10%,#2c3aa8,transparent 70%),radial-gradient(60% 50% at 90% 40%,#5a2f9e,transparent 70%),#0a0c18;animation:obin .45s ease both}
+.ob.leave{animation:obout .38s ease forwards}
+@keyframes obin{from{opacity:0;transform:translateY(12px)}}
+@keyframes obout{to{opacity:0;transform:translateY(-10px)}}
+.obc{width:100%;max-width:440px;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;position:relative}
+.obc h2{margin:4px 0 0;font-family:var(--fh);font-weight:400;font-size:clamp(30px,8.5vw,38px);line-height:1.08}
+.obsub{margin:0;color:#d5d8ee;font-size:16.5px;line-height:1.45;max-width:36ch}
+.obcats{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:-6px}
+.obgo{width:100%;min-height:54px;border:0;border-radius:18px;background:#fff;color:#14162e;font:700 17px var(--fb);margin-top:8px}
+.obgo:disabled{opacity:.4}
+.oblink{border:0;background:none;color:#c9cdf0;font:600 15px var(--fb);min-height:44px;padding:0 10px}
+.obback{position:absolute;left:-6px;top:-6px;border:0;background:none;color:#c9cdf0;font:600 15px var(--fb);min-height:40px}
+.obdots{display:flex;gap:6px;justify-content:center}.obdots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}.obdots i.on{background:#fff;width:20px}
+.oblab{align-self:flex-start;font-size:14px;font-weight:600;color:#c3c7df;margin:6px 0 -6px;text-align:left}
+.obin{width:100%;box-sizing:border-box;min-height:54px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:500 18px var(--fb);padding:0 16px}
+.obin:focus{outline:none;border-color:#fff}
+.obchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.obchips button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font:500 15.5px var(--fb);color:#fff}
+.obchips button[aria-pressed=true]{background:color-mix(in srgb,var(--g) 55%,transparent);border-color:color-mix(in srgb,var(--g) 80%,#fff)}
+.oblev{display:grid;gap:10px;width:100%}
+.oblev button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}
+.oblev button b{font-size:17px}.oblev button small{font-size:14.5px;color:#c3c7df}
+.oblev button[aria-pressed=true]{border-color:#fff;background:rgba(255,255,255,.16)}
+.obme{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);width:100%;box-sizing:border-box}
+.obme b{font-size:19px;display:block}.obme small{color:#c3c7df;font-size:14px}
+.avbig{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 24px var(--fb);background:linear-gradient(140deg,#ff9e5e,#d6336c)}
+/* install guide */
+.appico{position:relative;display:flex;align-items:flex-end;justify-content:center;border-radius:24%;overflow:hidden;background:linear-gradient(160deg,#ffb36b,#ff7a59 55%,#d6336c);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.appico svg.cat{margin:0 -14% -16%;pointer-events:none}
+.appico i{position:absolute;top:10%;left:50%;translate:-50% 0}.appico i svg{width:22px;height:22px;color:#ff5d8f;fill:#ff5d8f}
+.segt{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.08)}
+.segt button{min-height:38px;padding:0 16px;border:0;border-radius:10px;background:none;color:#c9cdf0;font:600 15px var(--fb)}
+.segt button[aria-selected=true]{background:#fff;color:#14162e}
+.isteps{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%;text-align:left}
+.isteps li{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.inum{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:#14162e;font:700 13px var(--fb);margin-top:1px}
+.iico{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#8fd0ff}
+.isteps .it{display:block;font-weight:500;font-size:16px;line-height:1.35}.isteps .it b{font-weight:700}
+.isteps small{display:block;color:#c3c7df;font-size:14px;margin-top:2px;line-height:1.35}
+/* tutorial visuals */
+.tviz{width:100%;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.trow{flex-direction:row;gap:14px}
+.torb{position:relative;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,#9fe8ff,#3d6bff 55%,#2a1f9e);box-shadow:0 0 50px #3d6bff99;animation:tbreath 8s ease-in-out infinite}
+.torb i{position:absolute;top:22px}
+.torb b{position:absolute;bottom:34px;font-size:15px}
+.torb .tin{animation:tlab 8s infinite}.torb .tout{animation:tlab 8s infinite -4s}
+@keyframes tbreath{0%,100%{transform:scale(.72)}50%{transform:scale(1)}}
+@keyframes tlab{0%,45%{opacity:1}50%,95%{opacity:0}}
+.tchips{display:flex;gap:6px}.tchips span{padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:14px}
+.tbans{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:320px}.tbans .goal{min-height:84px;border-radius:16px;display:block}
+.tbowl{width:90px;height:14px;border-radius:7px;background:rgba(255,255,255,.15);overflow:hidden}.tbowl i{display:block;height:100%;width:70%;background:linear-gradient(90deg,#8ad66c,#ffd34d);animation:tfill 2.5s ease-in-out infinite alternate}
+@keyframes tfill{from{width:25%}}
+.tbig svg{width:48px;height:34px}.theart svg{width:42px;height:42px;color:#ff5d8f;fill:#ff5d8f}
+.tarrow{font-size:28px;color:#c3c7df}
+.tbars{display:flex;align-items:flex-end;gap:7px;height:90px}.tbars i{width:18px;border-radius:6px;background:linear-gradient(#9db4ff,#6d5fe0)}
+.tlock{color:#b7f0c8}
+.tnav{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}.tnav .obgo{width:auto;flex:1;margin:0}
+.prof{display:flex;flex-direction:column;gap:12px}.prof .oblab{margin:4px 0 -4px}.prof .obchips{justify-content:flex-start}
+@media (prefers-reduced-motion:reduce){.ob,.torb,.torb b,.tbowl i{animation:none!important}}
+</style>
 <nav class="tabs" aria-label="Main"><div>
-  <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
+  <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
   <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>Vayu</button>
   <button data-tab="programmes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>Programmes</button>
+  <button data-tab="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>Insights</button>
   <button data-tab="cats"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>Cats</button>
 </div></nav>
 
@@ -994,7 +1098,7 @@ P.push(prep({id:'dmt-breathing',n:'DMT breathing',u:'Visionary state',k:['high']
  warn:'<b>Very intense.</b> Lie down. Never practise in or near water, in the bath, while driving or standing: blackouts can happen without warning. Skip it if you are pregnant or have epilepsy, heart disease, high blood pressure, a history of psychosis or panic attacks. Stop if it feels overwhelming.'}));
 
 /* ---------- state & storage ---------- */
-const DEF={v:2,given:{},treats:0,spent:0,owned:[],theme:'twilight',home:'classic',scape:'off',scVol:.7,pick:null,welcome:true,cats:{miso:{full:60,t:0},kimchi:{full:60,t:0}},worn:{miso:{},kimchi:{}},pets:{miso:0,kimchi:0,chai:0},cur:'box-breathing',dur:3,rnd:3,snd:'pad',hap:'cues',mic:'off',cat:'calm',started:false,checkins:true,body:true,wake:true,skip:[],custom:[],log:[],prog:null,res:null,best:{},bolt:[]};
+const DEF={v:2,given:{},treats:0,spent:0,owned:[],theme:'twilight',home:'classic',scape:'off',scVol:.7,profile:null,tut:false,instSkip:false,pick:null,welcome:true,cats:{miso:{full:60,t:0},kimchi:{full:60,t:0}},worn:{miso:{},kimchi:{}},pets:{miso:0,kimchi:0,chai:0},cur:'box-breathing',dur:3,rnd:3,snd:'pad',hap:'cues',mic:'off',cat:'calm',started:false,checkins:true,body:true,wake:true,skip:[],custom:[],log:[],prog:null,res:null,best:{},bolt:[]};
 let S=JSON.parse(JSON.stringify(DEF)),canStore=true,saveT;
 function loadState(){
   let raw=null;
@@ -1010,6 +1114,7 @@ function loadState(){
   if(!LENS.includes(S.dur))S.dur=3;if(!RNDS.includes(S.rnd))S.rnd=3;
   if(!SNDS.some(q=>q[0]===S.snd))S.snd='purr';if(!HAPS.some(q=>q[0]===S.hap))S.hap='cues';if(!MICS.some(q=>q[0]===S.mic))S.mic='off';
   if(!S.best||typeof S.best!=='object')S.best={};
+  if(S.profile&&(typeof S.profile!=='object'||typeof S.profile.name!=='string'||!S.profile.name.trim()))S.profile=null;
   if(typeof S.spent!=='number')S.spent=0;if(!Array.isArray(S.owned))S.owned=[];
   ['cats','worn','pets'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]=JSON.parse(JSON.stringify(DEF[k]))});
   ['miso','kimchi'].forEach(w=>{if(!S.cats[w]||typeof S.cats[w].full!=='number')S.cats[w]={full:60,t:Date.now()};if(!S.cats[w].t)S.cats[w].t=Date.now();if(!S.worn[w])S.worn[w]={}});
@@ -1431,15 +1536,15 @@ const sv=id=>{const i=$(id);return i&&i.dataset.set==='1'?+i.value:null};
 /* ================= views ================= */
 const VIEWS=['today','library','breathe','cats','programmes','insights'];
 function show(v,push=true){
-  if(v==='insights')v='cats';
   if(run||!VIEWS.includes(v))return;
   if(typeof stopRoam==='function')stopRoam();
-  view=v;VIEWS.forEach(n=>$('v-'+n).hidden=n!==v&&!(v==='cats'&&n==='insights'));
-  const tv=v==='breathe'?'library':v==='insights'?'cats':v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tv?'page':'false'));
+  view=v;VIEWS.forEach(n=>$('v-'+n).hidden=n!==v);
+  const tv=v==='breathe'?'library':v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tv?'page':'false'));
   if(v==='today'){setAccent('#3d6bff');renderToday()}
   if(v==='breathe')build();
   if(v==='library'){setAccent('#2f7dff');renderLibrary()}
-  if(v==='cats'){setAccent('#7a5cff');renderCats();renderInsights()}
+  if(v==='cats'){setAccent('#7a5cff');renderCats()}
+  if(v==='insights'){setAccent('#5a6bff');renderInsights();const p=S.profile;$('insName').textContent=p&&p.name?`${p.name} · since ${new Date(p.since||Date.now()).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}
   if(v==='programmes'){setAccent('#4a5cff');renderProgs()}
   if(push&&location.hash!=='#'+v){try{history.pushState(null,'','#'+v)}catch(e){}}
   scrollTo(0,0);
@@ -1454,7 +1559,7 @@ $('feels').onclick=e=>{const b=e.target.closest('button');if(!b)return;feel=feel
 function recCard(r,lbl,big){return `<button class="rec${big?' big':''}" data-go="${r.x.id}" style="--g:${r.x.c}"><span class="dot"></span><div><b>${esc(r.x.n)}</b><small>${lbl?esc(lbl)+' · ':''}${esc(r.why)}</small></div></button>`}
 function renderToday(){renderScape();
   const now=new Date(),h=now.getHours(),night=h>=21||h<5;
-  $('todayDate').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
+  {const n=NM(),dt=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});$('todayDate').innerHTML=n?`${greetWord()}, <b>${esc(n)}</b> · ${dt}`:dt;$('meBtn').textContent=n?n[0].toUpperCase():''}
   {const fl=feel&&FEELS.find(f=>f[0]===feel);const [w,t]=feel?[fl[2]==='e'?'kimchi':'miso',pick(['Good choice. Here\'s what we\'d try.','On it! These should help.','Okay! Let\'s sort that out together.'])]:catHello();}
 
   [...$('feels').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===feel));
@@ -1470,7 +1575,7 @@ function renderToday(){renderScape();
   if(S.started&&byId[S.cur]&&!html.includes(`data-go="${S.cur}"`))html+=recCard({x:cur(),why:'Pick up where you left off'},'Continue',false);
   $('recs').innerHTML=html;
   const hasMine=P.some(x=>x.custom);
-  $('goals').innerHTML=CATS.filter(c=>c[0]!=='all'&&(c[0]!=='mine'||hasMine)).map(([k,l,d,g])=>{const n=P.filter(x=>k==='all'||x.k.includes(k)).length;
+  $('goals').innerHTML=CATS.filter(c=>c[0]!=='all'&&(c[0]!=='mine'||hasMine)).sort((a,b)=>{const g=(S.profile&&S.profile.goals)||[];const ia=g.indexOf(a[0]),ib=g.indexOf(b[0]);return (ia<0?99:ia)-(ib<0?99:ib)}).map(([k,l,d,g])=>{const n=P.filter(x=>k==='all'||x.k.includes(k)).length;
     return k==='all'?`<button class="goal wide" data-c="all"><b>${l}</b><small>${n} patterns</small></button>`
     :`<button class="goal land-g" data-c="${k}" style="--g:${g};background:${landSky(k,g)}">${landScene(k,g)}<span class="lt"><i>${n} exercises</i><b>${esc(l)}</b><small>${esc(d)}</small></span></button>`}).join('')
     +`<button class="goal wide dash" data-new="1"><b>+ Create a pattern</b><small>Design your own rhythm, with safety checks built in</small></button>`;
@@ -1713,6 +1818,7 @@ async function startSession(before){
   run.who=x.k.includes('energy')||x.k.includes('high')?'kimchi':'miso';const kid=chaiTime(.1);
   $('sesCat').innerHTML=cat(S.snd==='purr'?80:58,S.snd==='purr'?'nap':'','sesCatSvg',run.who)+(kid?cat(38,'','','chai'):'')+'<div class="bub" id="sesSay"></div>';run.said={};
   if(kid){run.who2=run.who;run.who='chai';sesLine(pick(['Can I breathe too? Tiny breaths!','Mum said I could watch this one!']));run.who=run.who2}
+  else if(NM()&&Math.random()<.45)sesLine(pick([`Ready, ${NM()}? Follow the glow.`,`Breathe with me, ${NM()}. Nice and easy.`,`Let's do this together, ${NM()}.`]));
   else sesLine(run.who==='kimchi'?pick(['Let\'s GO! Follow the glow, I\'ll keep pace.','Ready, set, breathe! I\'m right here.']):pick(['Follow the circle. I\'ll breathe with you.','Nice and easy, together.','I\'m right here. Just follow the glow.']));
   if(S.mic==='on'){
     try{await Mic.start();run.mic=true;Mic.calibrating=true;
@@ -1835,7 +1941,7 @@ function showResult(res){
   const x=res.x,hb=res.before&&(res.before.s!=null||res.before.e!=null);
   const line=!res.completed?'Every breath counts. I\'m proud you showed up.':res.key&&/best/i.test(res.key.line)?'A new personal best! I\'m doing a happy tail wiggle.':pick(['You did it! I feel calmer just watching you.','Purrfect session. That was lovely.','Look at you go! Same time tomorrow?']);
   const rw=x.k.includes('energy')||x.k.includes('high')?'kimchi':'miso';
-  let html=`<div class="say" style="margin-top:0">${duo(58,'happy')}${bubble(rw,line)}</div><h2>${res.completed?'Session complete':'Session ended'}</h2><p>${esc(x.n)} · ${fmt(res.el)}</p>`;
+  let html=`<div class="say" style="margin-top:0">${duo(58,'happy')}${bubble(rw,line)}</div><h2>${res.completed?(NM()?'Well done, '+esc(NM()):'Session complete'):'Session ended'}</h2><p>${esc(x.n)} · ${fmt(res.el)}</p>`;
   if(res.key)html+=`<div class="sec" style="margin-top:14px"><span class="mute small">${res.key.label}</span><div class="big">${res.key.big}</div><p class="mute" style="margin:4px 0 0">${esc(res.key.line)}</p></div>`;
   if(res.fed&&Object.keys(res.fed).length){html+=`<div class="fedrow">${Object.entries(res.fed).map(([w,a])=>`<div class="fed">${cat(44,'happy','',w)}<span><b>+${a}</b> to the bowl<small>${catMood(catFull(w))[0]} · ${Math.round(catFull(w))}%</small></span></div>`).join('')}</div>`}
   if(res.treats)html+=`<p class="mute small" style="margin-top:8px">+${res.treats} treat${res.treats>1?'s':''} in the jar (${S.treats} total). Toss them in the Cats tab.</p>`;
@@ -1870,6 +1976,97 @@ track.addEventListener('click',e=>{const o=e.target.closest('.orb');if(!o)return
   if(run&&!run.paused&&!run.waiting&&!run.starting&&run.seq[run.si].open){advance();return}primary()});
 $('go').onclick=primary;
 $('stop').onclick=endEarly;
+/* ================= profile, install guide, onboarding, tutorial ================= */
+const NM=()=>S.profile&&S.profile.name?S.profile.name:'';
+const GOALOPTS=[['calm','Calm down'],['sleep','Sleep better'],['focus','Focus'],['energy','More energy'],['high','Natural high'],['health','Pain & health'],['capacity','Lung capacity']];
+const LEVELS=[['new','Brand new','I\'ve never really tried it'],['some','A little','I\'ve tried it a few times'],['lots','Regularly','Breathwork is part of my routine']];
+function greetWord(){const h=new Date().getHours();return h<5?'Up late':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night'}
+function isStandalone(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}}
+function platform(){const u=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);const android=/Android/.test(u);
+  return {ios,android,chrome:ios?/CriOS/.test(u):android&&/Chrome/.test(u)&&!/EdgA|SamsungBrowser|OPR/.test(u),mobile:ios||android}}
+function needInstall(){const p=platform();return p.mobile&&!isStandalone()&&!S.instSkip}
+function obLayer(cls){const d=document.createElement('div');d.className='ob '+cls;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d);document.body.classList.add('welcoming');return d}
+function obClose(d,cb){d.classList.add('leave');setTimeout(()=>{d.remove();if(!document.querySelector('.ob'))document.body.classList.remove('welcoming');cb&&cb()},380)}
+const ICO_SHARE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>';
+const ICO_ADD='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+const ICO_DOTS='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+const ICO_HOME='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>';
+function appIcon(sz=96){return `<span class="appico" style="width:${sz}px;height:${sz}px">${cat(Math.round(sz*.78),'happy','','kimchi')}${cat(Math.round(sz*.78),'happy','','miso')}<i>${HEART}</i></span>`}
+/* ---------- add to home screen ---------- */
+function showInstall(done){const p=platform();let tab=p.android?'android':p.chrome?'chrome':'safari';const d=obLayer('inst');
+  const steps={safari:[[ICO_SHARE,'Tap the <b>Share</b> button in Safari\'s toolbar.','On newer iPhones you may need to tap <b>•••</b> first, then Share.'],[ICO_ADD,'Scroll down and tap <b>Add to Home Screen</b>.','If it\'s not in the list, tap <b>View More</b> or <b>Edit Actions</b>.'],[ICO_HOME,'Tap <b>Add</b>, then open Vayu from your Home Screen.','Your account and progress live in the Home Screen app.']],
+    chrome:[[ICO_SHARE,'Tap the <b>Share</b> button at the top right, in the address bar.',''],[ICO_ADD,'Tap <b>Add to Home Screen</b>.','Scroll the list or tap <b>More</b> if you can\'t see it.'],[ICO_HOME,'Tap <b>Add</b>, then open Vayu from your Home Screen.','Your account and progress live in the Home Screen app.']],
+    android:[[ICO_DOTS,'Tap the <b>⋮</b> menu at the top right.',''],[ICO_ADD,'Tap <b>Add to Home screen</b> or <b>Install app</b>.',''],[ICO_HOME,'Confirm, then open Vayu from your Home screen.','Your account and progress live in the Home screen app.']]};
+  const draw=()=>{d.innerHTML=`<div class="obc">${appIcon()}<h2>Add Vayu to your Home Screen</h2><p class="obsub">It opens full screen like a real app, keeps your progress safe and lets the microphone make breathing reports.</p>
+    <div class="segt" role="tablist">${[['safari','Safari'],['chrome','Chrome'],...(p.android?[['android','Android']]:[])].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}</div>
+    <ol class="isteps">${steps[tab].map(([ic,t,s],i)=>`<li><span class="inum">${i+1}</span><span class="iico">${ic}</span><div><b class="it">${t}</b>${s?`<small>${s}</small>`:''}</div></li>`).join('')}</ol>
+    <button class="obgo" data-a="added">I've added it</button><button class="oblink" data-a="skip">Continue in the browser</button></div>`};
+  draw();
+  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){tab=b.dataset.t;draw();return}
+    if(b.dataset.a==='skip'){S.instSkip=true;save();obClose(d,done)}
+    if(b.dataset.a==='added')d.querySelector('.obc').innerHTML=`${appIcon()}<h2>Now open Vayu from your Home Screen</h2><p class="obsub">Look for Miso and Kimchi on your Home Screen and tap them. You can close this browser tab.</p><button class="oblink" data-a="skip">Keep using the browser instead</button>`}}
+/* ---------- make your account ---------- */
+function startOnboarding(done){const d=obLayer('acct');const f={name:'',goals:[],level:''};let step=0;
+  const dots=()=>`<div class="obdots" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+  const draw=()=>{let h='';
+    if(step===0)h=`<div class="obcats">${cat(76,'happy','','kimchi')}${cat(76,'happy','','miso')}</div><h2>Make your account</h2><p class="obsub">Hi! We're Miso and Kimchi. What should we call you?</p>
+      <label class="oblab" for="obName">Your first name</label><input class="obin" id="obName" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" placeholder="e.g. Jayas" value="${esc(f.name)}">
+      <button class="obgo" data-a="next" ${f.name.trim()?'':'disabled'}>Next</button>`;
+    if(step===1)h=`<h2>Nice to meet you, ${esc(f.name)}!</h2><p class="obsub">What brings you to Vayu? Pick as many as you like.</p>
+      <div class="obchips">${GOALOPTS.map(([k,l])=>`<button data-g="${k}" aria-pressed="${f.goals.includes(k)}" style="--g:${(CATS.find(c=>c[0]===k)||[])[3]}">${l}</button>`).join('')}</div>
+      <button class="obgo" data-a="next">${f.goals.length?'Next':'Skip for now'}</button>`;
+    if(step===2)h=`<h2>How familiar is breathwork?</h2><p class="obsub">We'll pitch our tips to suit you.</p>
+      <div class="oblev">${LEVELS.map(([k,l,s])=>`<button data-l="${k}" aria-pressed="${f.level===k}"><b>${l}</b><small>${s}</small></button>`).join('')}</div>
+      <button class="obgo" data-a="next" ${f.level?'':'disabled'}>Next</button>`;
+    if(step===3)h=`<div class="obme"><span class="avbig">${esc(f.name.trim()[0]||'?').toUpperCase()}</span><div><b>${esc(f.name.trim())}</b><small>${f.goals.length?f.goals.map(g=>GOALOPTS.find(o=>o[0]===g)[1]).join(' · '):'Exploring everything'}</small></div></div>
+      <h2>Ready when you are</h2><p class="obsub">Your account lives only on this phone. Nothing is uploaded anywhere. You can back it up or change it any time from your profile.</p>
+      <button class="obgo" data-a="create">Create my account</button>`;
+    d.innerHTML=`<div class="obc">${dots()}${step?'<button class="obback" data-a="back" aria-label="Back">‹ Back</button>':''}${h}</div>`;
+    const inp=d.querySelector('#obName');if(inp){inp.oninput=()=>{f.name=inp.value;d.querySelector('[data-a=next]').disabled=!inp.value.trim()};inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim()){step=1;draw()}};setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},420)}};
+  draw();
+  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.g){const k=b.dataset.g;f.goals=f.goals.includes(k)?f.goals.filter(x=>x!==k):[...f.goals,k];draw();return}
+    if(b.dataset.l){f.level=b.dataset.l;draw();return}
+    if(b.dataset.a==='back'){step=Math.max(0,step-1);draw();return}
+    if(b.dataset.a==='next'){if(step===0&&!f.name.trim())return;step++;draw();return}
+    if(b.dataset.a==='create'){S.profile={name:f.name.trim().slice(0,24),goals:f.goals,level:f.level,since:Date.now()};if(f.goals[0])S.cat=f.goals[0];save();meowAt('kimchi','happy');obClose(d,()=>startTutorial(done))}}}
+/* ---------- tutorial ---------- */
+function startTutorial(done){const d=obLayer('tut');let i=0;const n=NM();
+  const T=[
+    ()=>`<div class="obcats">${cat(84,'happy','','miso')}${cat(84,'happy','','kimchi')}</div><h2>Welcome${n?', '+esc(n):''}!</h2><p class="obsub">Miso loves slow, calm breaths. Kimchi lives for energy. Breathe with us and we'll keep you company.</p>`,
+    ()=>`<div class="tviz"><div class="torb"><i>${faceIcon('nose','in',44)}</i><b class="tin">Breathe in</b><b class="tout">Breathe out</b></div></div><h2>Follow the circle</h2><p class="obsub">Tap an exercise and press Start. After a 3-2-1 countdown, the circle grows as you breathe in and shrinks as you breathe out. The symbols show nose, lips or tongue.</p>`,
+    ()=>`<div class="tviz"><div class="tchips"><span>Stressed</span><span>Tired</span><span>Can't sleep</span></div><div class="tbans"><span class="goal land-g" style="background:${landSky('calm','#3a9fe6')}">${landScene('calm','#3a9fe6')}</span><span class="goal land-g" style="background:${landSky('sleep','#6d5fe0')}">${landScene('sleep','#6d5fe0')}</span></div></div><h2>Pick by how you feel</h2><p class="obsub">On Home, tell us how you feel for a tailored pick, or browse by goal. The Vayu tab holds every exercise.</p>`,
+    ()=>`<div class="tviz trow"><span class="tbowl"><i></i></span><span class="tarrow">›</span><span class="tbig">${FISH}</span><span class="tarrow">›</span><span class="tbig theart">${HEART}</span></div><h2>Keep us fed</h2><p class="obsub">Every breath fills our bowls. Finished sessions earn treats, and each treat you toss us earns a heart to spend on outfits, playhouses and themes.</p>`,
+    ()=>`<div class="tviz trow"><span class="tbars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i></span><span class="tlock"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h2>Grow at your pace</h2><p class="obsub">Programmes guide you day by day, and Insights shows what works for you. Microphone reports are optional, and everything stays on your phone.</p>`];
+  const draw=()=>{d.innerHTML=`<div class="obc">${T[i]()}<div class="obdots" aria-hidden="true">${T.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+    <div class="tnav">${i?'<button class="oblink" data-a="back">Back</button>':'<button class="oblink" data-a="skip">Skip</button>'}<button class="obgo" data-a="next">${i===T.length-1?'Let\'s breathe':'Next'}</button></div></div>`};
+  draw();
+  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.a==='back'){i--;draw();return}
+    if(b.dataset.a==='next'&&i<T.length-1){i++;draw();return}
+    S.tut=true;save();obClose(d,()=>{if(view==='today')renderToday();done&&done()})}}
+/* ---------- profile sheet ---------- */
+function openProfile(){const p=S.profile||{name:'',goals:[],level:'',since:Date.now()};const sessions=S.log.filter(l=>l.done).length;
+  openSheet(`<div class="prof"><div class="obme"><span class="avbig">${esc((p.name||'?')[0]).toUpperCase()}</span><div><b>${esc(p.name||'Your account')}</b><small>On this phone since ${new Date(p.since||Date.now()).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${sessions} session${sessions===1?'':'s'}</small></div></div>
+    <label class="oblab" for="pfName">Name</label><input class="obin" id="pfName" maxlength="24" value="${esc(p.name||'')}">
+    <div class="oblab">Goals</div><div class="obchips">${GOALOPTS.map(([k,l])=>`<button data-pg="${k}" aria-pressed="${(p.goals||[]).includes(k)}" style="--g:${(CATS.find(c=>c[0]===k)||[])[3]}">${l}</button>`).join('')}</div>
+    <div class="oblab">Experience</div><div class="seg" id="pfLev">${LEVELS.map(([k,l])=>`<button data-pl="${k}" aria-pressed="${p.level===k}">${l}</button>`).join('')}</div>
+    <p class="mute small" style="margin:14px 0 8px">Your account lives only on this phone. Back it up before switching phones or clearing browser data.</p>
+    <div class="row2"><button class="btn sm" data-pa="export">Back up</button><button class="btn sm" data-pa="import">Restore</button><button class="btn sm" data-pa="tut">Replay tour</button></div>
+    <button class="go" data-pa="done" style="margin-top:18px">Done</button></div>`);
+  const c=$('card'),inp=c.querySelector('#pfName');
+  const commit=()=>{const v=inp.value.trim();if(!v)return;S.profile={...p,...(S.profile||{}),name:v.slice(0,24)};save()};
+  inp.onchange=commit;
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.profile=S.profile||{...p};
+    if(b.dataset.pg){const k=b.dataset.pg,g=S.profile.goals||[];S.profile.goals=g.includes(k)?g.filter(x=>x!==k):[...g,k];b.setAttribute('aria-pressed',S.profile.goals.includes(k));save();return}
+    if(b.dataset.pl){S.profile.level=b.dataset.pl;c.querySelectorAll('[data-pl]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();return}
+    if(b.dataset.pa==='export'){$('exportBtn').click();return}
+    if(b.dataset.pa==='import'){$('importBtn').click();return}
+    if(b.dataset.pa==='tut'){commit();closeSheet();startTutorial();return}
+    if(b.dataset.pa==='done'){commit();closeSheet();if(view==='today')renderToday();if(view==='insights')renderInsights()}}}
+/* ---------- boot sequence ---------- */
+function bootDone(next){const b=$('boot');if(!b){next&&next();return}const n=NM();$('bootMsg').textContent=n?`Welcome back, ${n}`:'Getting comfy…';b.classList.add('ready');
+  const wait=Math.max(0,(n?1500:1100)-performance.now());setTimeout(()=>{b.classList.add('done');next&&next();setTimeout(()=>b.remove(),600)},wait)}
 
 /* ================= programmes ================= */
 function startProgDay(i){const p=PROGS.find(q=>q.id===S.prog.id);if(!p)return;const it=planItem(p,i);
@@ -1890,7 +2087,7 @@ $('v-programmes').addEventListener('click',e=>{const b=e.target.closest('button'
   if(b.id==='pgGo'||b.classList.contains('day'))return startProgDay(+b.dataset.d);
   if(b.id==='pgLeave')return confirmSheet('Leave programme?','Your completed days will be cleared.','Leave',()=>{S.prog=null;pend=null;save();renderProgs()});
   if(b.id==='pgRestart')return confirmSheet('Restart programme?','This starts again from day 1.','Restart',()=>{S.prog.done={};S.prog.start=dayKey();save();renderProgs()});
-  if(b.dataset.p){const p=PROGS.find(q=>q.id===b.dataset.p);const go=()=>{S.prog={id:p.id,start:dayKey(),done:{}};save();renderProgs();scrollTo(0,0);toast(`${p.n} started. Day 1 is on your Today screen.`)};
+  if(b.dataset.p){const p=PROGS.find(q=>q.id===b.dataset.p);const go=()=>{S.prog={id:p.id,start:dayKey(),done:{}};save();renderProgs();scrollTo(0,0);toast(`${p.n} started. Day 1 is on your Home screen.`)};
     if(S.prog)confirmSheet(`Switch to ${p.n}?`,'You can only follow one programme at a time. Progress in your current one will be cleared.','Switch',go);else go()}
 });
 
@@ -1908,7 +2105,7 @@ function renderInsights(){
   const rank=m=>{const ids=[...new Set(lg.map(l=>l.id))];return ids.map(id=>({id,e:effect(id,m)})).filter(o=>o.e).sort((a,b)=>m==='s'?a.e.avg-b.e.avg:b.e.avg-a.e.avg).slice(0,6)};
   const block=(title,rows,m)=>{if(!rows.length)return '';const mx=Math.max(...rows.map(r=>Math.abs(r.e.avg)),1);return `<p class="mute small" style="margin:10px 0 6px">${title}</p><div class="works">${rows.map(r=>{const good=m==='s'?r.e.avg<0:r.e.avg>0;return `<div class="wk"><span>${esc((byId[r.id]||{n:lg.find(l=>l.id===r.id).n}).n)}</span><div class="b"><i class="${good?'':'neg'}" style="width:${Math.abs(r.e.avg)/mx*100}%"></i></div><em>${r.e.avg>0?'+':''}${r.e.avg.toFixed(1)}</em></div>`}).join('')}</div>`};
   const ws=block('Change in stress (lower is better)',rank('s'),'s')+block('Change in energy',rank('e'),'e');
-  $('works').innerHTML=ws||`<div class="cardx mute">Rate how you feel before and after a few sessions (at least two per pattern) and your personal ranking appears here. It also powers the picks on your Today screen.</div>`;
+  $('works').innerHTML=ws||`<div class="cardx mute">Rate how you feel before and after a few sessions (at least two per pattern) and your personal ranking appears here. It also powers the picks on your Home screen.</div>`;
   $('resCard').innerHTML=S.res?`<div class="big">${S.res.bpm}<span class="mute small"> breaths a minute</span></div><p class="mute" style="margin:4px 0 10px">${S.res.in} s in · ${S.res.out} s out · found ${new Date(S.res.t).toLocaleDateString()}</p><div class="row2"><button class="btn sm pri" data-act="mine">Breathe at my pace</button><button class="btn sm" data-act="res">Retest</button></div>`
     :`<p style="margin:0 0 10px">Your ideal slow-breathing pace is personal, usually between 4.5 and 6.5 breaths a minute. An 11-minute guided test finds yours and tunes a pattern to it.</p><button class="btn sm pri" data-act="res">Find my resonance</button>`;
   let tr='';
@@ -1980,6 +2177,7 @@ function showWelcome(){
   if(g[0]==='kimchi'&&catFull('kimchi')<35)g=['kimchi','Pet me? Then maybe a breath for my empty bowl...'];
   if(g[0]==='miso'&&catFull('miso')<35)g=['miso','Mrrr. A pet first, please. Then something calm to eat.'];
   if(dayPhase()==='night'&&g[0]!=='chai')g=[g[0],pick(['Zzz... pet me gently to wake me.','Zzz... huh? Oh. A sleepy stroke, please?'])];
+  if(NM()&&dayPhase()!=='night'&&Math.random()<.5)g=[g[0],pick([`Welcome back, ${NM()}! `,`Hi ${NM()}! `,`${NM()}! You're back! `])+g[1]];
   gateWho=g[0];
   const wc=$('wCat');wc.className='';wc.innerHTML=cat(g[0]==='chai'?Math.round(160*chaiScale()):160,dayPhase()==='night'?'nap':'','wCatSvg',g[0]);
   $('wHi').textContent=g[1];$('wHi').classList.remove('show');$('wHint').classList.remove('show');
@@ -2077,7 +2275,7 @@ const nap=(ms,tok)=>sleep(ms).then(()=>tok===roamTok);
 function perches(){const sec=document.querySelector('section[data-view]:not([hidden])');if(!sec)return [];const tabTop=document.querySelector('.tabs').getBoundingClientRect().top;
   return [...sec.querySelectorAll('.rec,.goal,.gband,.prog,.pet,.cardx,.sec>h3')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>110&&r.top>110&&r.top<tabTop-90)}
 async function roam(){
-  if(run||document.hidden||!$('sheet').hidden||!$('welcome').hidden||reduceMotion()){scheduleRoam(15000);return}
+  if(run||document.hidden||!$('sheet').hidden||!$('welcome').hidden||document.querySelector('.ob')||reduceMotion()){scheduleRoam(15000);return}
   const free=freeCats().filter(w=>w!=='chai'||chaiTime(.25));if(!free.length||(dayPhase()==='night'&&Math.random()<.8)){scheduleRoam();return}
   $('roam').innerHTML='';const tok=++roamTok,W=innerWidth,ground=document.querySelector('.tabs').getBoundingClientRect().top,h=new Date().getHours();
   const prefer=dayPhase()==='morning'?'kimchi':dayPhase()==='afternoon'?'kimchi':'miso';const who=free.includes(prefer)&&Math.random()<.7?prefer:pick(free);
@@ -2416,7 +2614,7 @@ function treatParty(who,tgt){const r=tgt.getBoundingClientRect();tgt.classList.r
   const icons=[FISH,HEART,SPARK,HEART,SPARK];for(let i=0;i<16;i++)setTimeout(()=>{const k=document.createElement('div');k.className='confetti';k.innerHTML=icons[i%icons.length];const a=Math.random()*Math.PI*2,d=70+Math.random()*90;
     k.style.left=(r.left+r.width/2-10)+'px';k.style.top=(r.top-90)+'px';k.style.setProperty('--dx',Math.cos(a)*d+'px');k.style.setProperty('--dy',Math.sin(a)*d+'px');k.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(k);setTimeout(()=>k.remove(),1700)},500+i*40);
   feed(who,4);S.given=S.given||{};S.given[who]=(S.given[who]||0)+1;save();const n=S.given[who];
-  const line=n%5===0?`That's ${n} treats! We're officially best friends.`:pick(['Nom nom! Best. Treat. EVER.','I did a happy dance just for you!','Mmm, fishy! My bowl feels fuller.','You\'re the best human in the whole house!']);
+  const line=n%5===0?`That's ${n} treats! We're officially best friends.`:pick(['Nom nom! Best. Treat. EVER.','I did a happy dance just for you!','Mmm, fishy! My bowl feels fuller.',NM()?`You're the best, ${NM()}!`:'You\'re the best human in the whole house!']);
   const sb=$('catSay')&&$('catSay').querySelector('.bub');if(sb)sb.innerHTML=whoTag(who)+esc(line)+` <b style="white-space:nowrap">+4 bowl · +1 heart</b>`;
   if(n%5===0)for(let i=0;i<10;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.innerHTML=HEART;h.style.left=(r.left+Math.random()*r.width)+'px';h.style.top=(r.top-40)+'px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),1500)},1600+i*90);
   setTimeout(()=>{c.remove();tgt.style.visibility='';renderJar();renderShop();if(view==='cats'&&!run)renderCatsSoft()},2650)}
@@ -2486,7 +2684,10 @@ function landScene(k,c){const W=239,H=136,a=ltC(c,.55),b2=mixC(c,'#0a0c22',.55),
 window.__breathe={get au(){return {ac,master,scG}},analyseAudio,timelineSVG,byId,roam:()=>roam(),play:()=>playScene(),clips:()=>Object.keys(clipBuf),get S(){return S}};
 /* ================= boot ================= */
 loadState();applyTheme();
-{const h=location.hash.slice(1);const start=VIEWS.includes(h)&&h!=='breathe'?h:'today';show(start,false);if(S.welcome&&start==='today')showWelcome()}
+$('meBtn').onclick=openProfile;
+{const h=location.hash.slice(1);const start=VIEWS.includes(h)&&h!=='breathe'?h:'today';show(start,false);
+ const after=()=>{if(!S.profile)startOnboarding();else if(!S.tut)startTutorial();else if(S.welcome&&start==='today')showWelcome()};
+ bootDone(()=>{if(needInstall())showInstall(after);else after()})}
 scheduleRoam(9000);buildPlay();schedulePlay(6000);
 try{history.replaceState(null,'','#'+view)}catch(e){}
 if(!canStore)toast('Storage is blocked in this browser, so progress won\'t be saved between visits.',5000);
